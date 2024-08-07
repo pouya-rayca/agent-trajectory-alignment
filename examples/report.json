@@ -1,0 +1,30 @@
+{
+  "alignment": [
+    {
+      "baseline": 0,
+      "candidate": 0,
+      "event": "match"
+    },
+    {
+      "baseline": null,
+      "candidate": 1,
+      "event": "extra"
+    },
+    {
+      "baseline": 1,
+      "candidate": 2,
+      "event": "observation"
+    },
+    {
+      "baseline": 2,
+      "candidate": 3,
+      "event": "arguments"
+    }
+  ],
+  "edit_cost": 3,
+  "first_difference": {
+    "baseline": null,
+    "candidate": 1,
+    "event": "extra"
+  }
+}
