@@ -27,3 +27,9 @@ Provide baseline and candidate records with matching nonempty prompt revision ID
 ## Scope
 
 A divergent observation can indicate changed state or nondeterminism. It does not assign responsibility. This offline comparator never executes recorded calls. Memory and runtime grow with the product of trace lengths. The example uses synthetic data. Its results are a check on the implementation and carry no empirical performance claim.
+
+## Validation study
+
+Distinguish ambiguous alignments from unique failure witnesses. Count optimal edit paths with saturation at one million. Walk backward through all optimal predecessors to identify every possible first divergence following a matching prefix. Multiple paths can share one witness.
+
+See the [analysis](trajectorydiff/audit.py) and [regression cases](tests/test_audit.py). The command includes these results under `audit`.
