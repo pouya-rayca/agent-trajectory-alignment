@@ -64,16 +64,16 @@ def analyze(data):
             m for m in moves(x, y, i, j) if cost[m[0]][m[1]] + m[2] == cost[i][j]
         )
         path.append(
-            dict(
-                baseline=u if i != u else None,
-                candidate=v if j != v else None,
-                event=tag,
-            )
+            {
+                "baseline": u if i != u else None,
+                "candidate": v if j != v else None,
+                "event": tag,
+            }
         )
         i, j = u, v
     path.reverse()
-    return dict(
-        edit_cost=cost[-1][-1],
-        alignment=path,
-        first_difference=next((r for r in path if r["event"] != "match"), None),
-    )
+    return {
+        "edit_cost": cost[-1][-1],
+        "alignment": path,
+        "first_difference": next((r for r in path if r["event"] != "match"), None),
+    }

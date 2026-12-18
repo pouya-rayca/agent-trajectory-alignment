@@ -5,7 +5,10 @@ from trajectorydiff.model import analyze
 
 def run(x, y):
     return analyze(
-        dict(baseline=dict(prompt="p", steps=x), candidate=dict(prompt="p", steps=y))
+        {
+            "baseline": {"prompt": "p", "steps": x},
+            "candidate": {"prompt": "p", "steps": y},
+        }
     )
 
 
@@ -32,4 +35,4 @@ def test_empty():
 
 def test_versions():
     with pytest.raises(ValueError):
-        analyze(dict(baseline=dict(prompt="a"), candidate=dict(prompt="b")))
+        analyze({"baseline": {"prompt": "a"}, "candidate": {"prompt": "b"}})
