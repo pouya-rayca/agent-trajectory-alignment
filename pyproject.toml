@@ -17,10 +17,10 @@ test = ["pytest>=8", "httpx2>=2", "fastapi>=0.168", "starlette>=1.11", "sqlalche
 trajectory-diff = "trajectorydiff.__main__:main"
 
 [tool.setuptools]
-packages = ["trajectorydiff"]
+packages = ["trajectorydiff", "interventions"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests", "interventions/tests"]
 
 [tool.setuptools.package-data]
 trajectorydiff = ["schema.sql"]
