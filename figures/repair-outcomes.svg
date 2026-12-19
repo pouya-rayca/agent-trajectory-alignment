@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="335" viewBox="0 0 960 335" role="img" aria-labelledby="title description">
+<title id="title">One repair, three possible outcomes</title>
+<desc id="description">Of 2,883 failed simulations, 1,245 recover at the first difference, another 1,084 admit a different single repair, and 554 have no one-stage fix.</desc>
+<rect width="960" height="335" rx="16" fill="#181e32"/>
+<text x="34" y="46" fill="#f1f7ff" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" text-anchor="start">One repair, three possible outcomes</text>
+<text x="36" y="89" fill="#f1f7ff" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600" text-anchor="start">2,883 failed episodes</text>
+<text x="923" y="89" fill="#b3c4d5" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="450" text-anchor="end">6,144 simulated episodes total</text>
+<rect x="36" y="113" width="380.476" height="65" rx="3" fill="#55deca"/>
+<text x="227.738" y="155" fill="#181e32" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" text-anchor="middle">1,245</text>
+<text x="227.738" y="213" fill="#55deca" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" text-anchor="middle">First difference</text>
+<text x="227.738" y="244" fill="#f1f7ff" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="450" text-anchor="middle">43.2%</text>
+<rect x="419.476" y="113" width="330.886" height="65" rx="3" fill="#a0baff"/>
+<text x="586.418" y="155" fill="#181e32" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" text-anchor="middle">1,084</text>
+<text x="586.418" y="213" fill="#a0baff" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Another stage</text>
+<text x="586.418" y="244" fill="#f1f7ff" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="450" text-anchor="middle">37.6%</text>
+<rect x="753.361" y="113" width="167.639" height="65" rx="3" fill="#ffb56b"/>
+<text x="838.681" y="155" fill="#181e32" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" text-anchor="middle">554</text>
+<text x="838.681" y="213" fill="#ffb56b" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" text-anchor="middle">No single fix</text>
+<text x="838.681" y="244" fill="#f1f7ff" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="450" text-anchor="middle">19.2%</text>
+<line x1="34" y1="281" x2="926" y2="281" stroke="#35455c" stroke-width="1"/>
+<text x="34" y="314" fill="#b3c4d5" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="450" text-anchor="start">Each episode is counted once. The exhaustive one-stage search recovers the first two groups together.</text>
+</svg>
