@@ -25,7 +25,7 @@ def experiment():
     sequences = [s for n in range(4) for s in product("ab", repeat=n)]
 
     def run(seq):
-        return dict(prompt="v1", steps=[[t, {}, 0] for t in seq])
+        return {"prompt": "v1", "steps": [[t, {}, 0] for t in seq]}
 
     errors = []
     ambiguous = 0
@@ -34,7 +34,7 @@ def experiment():
         best = min(c for c, _ in paths)
         labels = [w for c, w in paths if c == best]
         expected = set(labels) - {None}
-        data = dict(baseline=run(x), candidate=run(y))
+        data = {"baseline": run(x), "candidate": run(y)}
         result = analyze(data)
         checked = audit(data, result)
         actual = {(r["prefix"], r["event"]) for r in checked["possible_first_events"]}
@@ -46,7 +46,11 @@ def experiment():
             or result["edit_cost"] != best
         ):
             errors.append([x, y])
-    return dict(pairs=len(sequences) ** 2, ambiguous=ambiguous, disagreements=errors)
+    return {
+        "pairs": len(sequences) ** 2,
+        "ambiguous": ambiguous,
+        "disagreements": errors,
+    }
 
 
 if __name__ == "__main__":

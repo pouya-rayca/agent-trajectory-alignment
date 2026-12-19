@@ -41,8 +41,10 @@ def audit(data, result):
                 witnesses.add((u, tag))
             stack.append((u, v))
     n = counts[-1][-1]
-    return dict(
-        optimal_paths=min(n, bound),
-        saturated=n > bound,
-        possible_first_events=[dict(prefix=k, event=t) for k, t in sorted(witnesses)],
-    )
+    return {
+        "optimal_paths": min(n, bound),
+        "saturated": n > bound,
+        "possible_first_events": [
+            {"prefix": k, "event": t} for k, t in sorted(witnesses)
+        ],
+    }
