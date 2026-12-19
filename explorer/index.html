@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trace explorer</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+<main id="app" v-cloak>
+  <header>
+    <div><small>Trajectory analysis</small><h1>Trace explorer</h1></div>
+    <nav>
+      <button @click="example">Reset demo</button>
+      <button class="primary" @click="$refs.file.click()">Open bundle</button>
+      <input hidden ref="file" type="file" accept=".json,application/json" @change="open">
+    </nav>
+  </header>
+  <p role="alert" v-if="error">{{error}}</p>
+  <template v-if="data">
+    <div class="context"><b>{{filename}}</b> · {{data.input.baseline.prompt}} · {{data.input.baseline.steps.length}} baseline and {{data.input.candidate.steps.length}} candidate calls</div>
+    <section class="summary">
+      <div><small>Minimum cost</small><strong>{{data.report.edit_cost}}</strong></div>
+      <div><small>Expected cost</small><strong>{{posterior.expected_cost.toFixed(2)}}</strong></div>
+      <div><small>Path entropy</small><strong>{{posterior.path_entropy_nats.toFixed(2)}} <em>nats</em></strong></div>
+      <div><small>Temperature</small><div class="temperatures">
+        <button v-for="(r,i) in data.runs" :key="i" :aria-pressed="runIndex===i" @click="setRun(i)">{{r.temperature}}</button>
+      </div></div>
+    </section>
+    <div class="panels">
+      <section>
+        <div class="title"><h2>Optimal alignment</h2><label><input v-model="onlyChanges" type="checkbox"> Changes only</label></div>
+        <p>Bars show the marginal probability that each call is a gap across all paths. Select a row to compare payloads.</p>
+        <div class="grid names"><small>Baseline</small><small>Event</small><small>Candidate</small></div>
+        <div class="scroll">
+          <button v-for="row in pairs" :key="row.i" class="grid row" :aria-pressed="!hypothesis && selectedRow===row.i" @click="choose(row)">
+            <template v-for="(d,i) in row.details" :key="i">
+              <span v-if="i" class="tag" :class="row.event">{{labels[row.event]}}</span>
+              <span v-if="d.call" class="call">
+                <b>{{d.index}} · {{d.call[0]}}</b>
+                <span class="meter"><i :style="{width:percent(d.gap)}"></i></span>
+                <em>{{percent(d.gap)}} gap</em>
+              </span>
+              <span v-else class="absent">—</span>
+            </template>
+          </button>
+          <p v-if="!pairs.length">No alignment rows to show.</p>
+        </div>
+      </section>
+      <section>
+        <h2>First divergence</h2>
+        <p>Each hypothesis starts after the stated number of identical pairs. Select one to inspect that alternative.</p>
+        <div class="scroll">
+          <button v-for="(item,k) in events" :key="k" class="hypothesis" :aria-pressed="hypothesis===item" @click="hypothesis=item">
+            <span>{{item.matching_prefix===null ? 'No divergence' : labels[item.class] + ' after ' + item.matching_prefix}}</span>
+            <b>{{percent(item.probability)}}</b>
+            <span class="meter"><i :style="{width:percent(item.probability)}"></i></span>
+          </button>
+        </div>
+      </section>
+    </div>
+    <section class="inspector" aria-live="polite">
+      <small>{{hypothesis?'First divergence hypothesis':'Optimal path inspector'}}</small>
+      <h2>{{selected ? labels[selected.event] : 'No divergent pair'}}</h2>
+      <div class="details">
+        <div v-for="d in details" :key="d.side">
+          <small>{{d.side}} {{d.call?'· '+d.index:''}}</small>
+          <template v-if="d.call">
+            <h3>{{d.call[0]}}</h3>
+            <small>Arguments</small><pre>{{json(d.call[1])}}</pre>
+            <small>Observation</small><pre>{{json(d.call[2])}}</pre>
+          </template>
+          <p v-else>No paired call on this side.</p>
+        </div>
+      </div>
+    </section>
+    <footer>Call indices start at zero. Probabilities describe the edit model at the selected temperature. They do not measure agent fault. Imported data stays in this tab.</footer>
+  </template>
+</main>
+</body></html>

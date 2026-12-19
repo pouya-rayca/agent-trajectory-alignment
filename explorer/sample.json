@@ -1,0 +1,272 @@
+{
+  "input": {
+    "baseline": {
+      "prompt": "inventory-v3",
+      "steps": [
+        [
+          "list",
+          {},
+          [
+            "a",
+            "b"
+          ]
+        ],
+        [
+          "read",
+          {
+            "key": "b"
+          },
+          8
+        ],
+        [
+          "write",
+          {
+            "count": 8
+          },
+          true
+        ]
+      ]
+    },
+    "candidate": {
+      "prompt": "inventory-v3",
+      "steps": [
+        [
+          "list",
+          {},
+          [
+            "a",
+            "b"
+          ]
+        ],
+        [
+          "log",
+          {
+            "note": "checking"
+          },
+          null
+        ],
+        [
+          "read",
+          {
+            "key": "b"
+          },
+          7
+        ],
+        [
+          "write",
+          {
+            "count": 7
+          },
+          true
+        ]
+      ]
+    }
+  },
+  "report": {
+    "alignment": [
+      {
+        "baseline": 0,
+        "candidate": 0,
+        "event": "match"
+      },
+      {
+        "baseline": null,
+        "candidate": 1,
+        "event": "extra"
+      },
+      {
+        "baseline": 1,
+        "candidate": 2,
+        "event": "observation"
+      },
+      {
+        "baseline": 2,
+        "candidate": 3,
+        "event": "arguments"
+      }
+    ],
+    "audit": {
+      "optimal_paths": 1,
+      "possible_first_events": [
+        {
+          "event": "extra",
+          "prefix": 1
+        }
+      ],
+      "saturated": false
+    },
+    "edit_cost": 3,
+    "first_difference": {
+      "baseline": null,
+      "candidate": 1,
+      "event": "extra"
+    }
+  },
+  "runs": [
+    {
+      "temperature": 0.1,
+      "posterior": {
+        "log_partition": -29.99999999999963,
+        "path_entropy_nats": 1.1660006293823244e-11,
+        "expected_cost": 3.0000000000011293,
+        "expected_events": {
+          "arguments": 0.9999999999998153,
+          "extra": 1.0000000000001894,
+          "match": 0.9999999999999076,
+          "missing": 1.8717794950234433e-13,
+          "observation": 0.9999999999999076,
+          "tool": 1.8715245976256218e-13
+        },
+        "no_divergence_probability": 0,
+        "first_events": [
+          {
+            "matching_prefix": 1,
+            "class": "extra",
+            "probability": 0.9999999999998153
+          },
+          {
+            "matching_prefix": 0,
+            "class": "extra",
+            "probability": 9.358472639689537e-14
+          },
+          {
+            "matching_prefix": 1,
+            "class": "tool",
+            "probability": 9.35762298812677e-14
+          },
+          {
+            "matching_prefix": 1,
+            "class": "missing",
+            "probability": 4.248354272804635e-18
+          },
+          {
+            "matching_prefix": 0,
+            "class": "missing",
+            "probability": 4.248354255291589e-18
+          }
+        ],
+        "baseline_missing_probability": [
+          1.274506276587362e-17,
+          1.2745062792144673e-17,
+          1.871524593767863e-13
+        ],
+        "candidate_extra_probability": [
+          9.358897475115066e-14,
+          0.9999999999998153,
+          9.358897475117627e-14,
+          1.8715245956967875e-13
+        ]
+      }
+    },
+    {
+      "temperature": 1.0,
+      "posterior": {
+        "log_partition": -2.68921422635387,
+        "path_entropy_nats": 1.3378825077488066,
+        "expected_cost": 4.027096734102677,
+        "expected_events": {
+          "arguments": 0.8928520886885023,
+          "extra": 1.2043553588865303,
+          "match": 0.9069395269383916,
+          "missing": 0.2043553588865303,
+          "observation": 0.8902452888638915,
+          "tool": 0.10560773662268426
+        },
+        "no_divergence_probability": 0,
+        "first_events": [
+          {
+            "matching_prefix": 1,
+            "class": "extra",
+            "probability": 0.8403347992756983
+          },
+          {
+            "matching_prefix": 0,
+            "class": "extra",
+            "probability": 0.07506015984208042
+          },
+          {
+            "matching_prefix": 1,
+            "class": "tool",
+            "probability": 0.04687535229740756
+          },
+          {
+            "matching_prefix": 1,
+            "class": "missing",
+            "probability": 0.019729375365285736
+          },
+          {
+            "matching_prefix": 0,
+            "class": "missing",
+            "probability": 0.01800031321952806
+          }
+        ],
+        "baseline_missing_probability": [
+          0.05033084264717508,
+          0.058049405749406195,
+          0.09597511048994903
+        ],
+        "candidate_extra_probability": [
+          0.09204493301590427,
+          0.9075628720047353,
+          0.09976349611813541,
+          0.10498405774775532
+        ]
+      }
+    },
+    {
+      "temperature": 3.0,
+      "posterior": {
+        "log_partition": 1.3743744939636036,
+        "path_entropy_nats": 4.37831201487888,
+        "expected_cost": 9.01181256274583,
+        "expected_events": {
+          "arguments": 0.42757667854668563,
+          "extra": 2.3093712536817383,
+          "match": 0.46539806590249516,
+          "missing": 1.3093712536817388,
+          "observation": 0.34873704537835054,
+          "tool": 0.44891695649072927
+        },
+        "no_divergence_probability": 0,
+        "first_events": [
+          {
+            "matching_prefix": 0,
+            "class": "extra",
+            "probability": 0.3520269254563458
+          },
+          {
+            "matching_prefix": 1,
+            "class": "extra",
+            "probability": 0.2899638223970484
+          },
+          {
+            "matching_prefix": 0,
+            "class": "missing",
+            "probability": 0.18257500864115894
+          },
+          {
+            "matching_prefix": 1,
+            "class": "tool",
+            "probability": 0.08960674479501649
+          },
+          {
+            "matching_prefix": 1,
+            "class": "missing",
+            "probability": 0.08582749871043033
+          }
+        ],
+        "baseline_missing_probability": [
+          0.400989849198693,
+          0.4476971254306786,
+          0.4606842790523672
+        ],
+        "candidate_extra_probability": [
+          0.49970748736315135,
+          0.7292907049073066,
+          0.546414763595137,
+          0.5339582978161437
+        ]
+      }
+    }
+  ]
+}

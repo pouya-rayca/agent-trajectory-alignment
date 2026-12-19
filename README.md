@@ -14,11 +14,24 @@ flowchart LR
     A --> B --> C --> D --> E
 ```
 
+## Interactive explorer
+
+**[Inspect alignments with Vue 3](explorer/README.md)**
+
+Compare the best alignment with other plausible explanations, inspect the first disagreement, and change the temperature of the path distribution. The bundled synthetic example runs locally. Imported JSON stays in the browser.
+
+```sh
+cd explorer
+npm ci
+npm test
+npm start
+```
+
 ## Additional analysis
 
 **[How uncertain is the first divergence?](docs/advanced-engine.md)**
 
-A deterministic alignment can disguise the fact that many explanations have similar edit costs. The [Go implementation](../engines/main.go) assigns a Gibbs distribution to every complete edit path. Its output includes the probability of each possible first difference, posterior gap probabilities and path entropy.
+A deterministic alignment can disguise the fact that many explanations have similar edit costs. The [Go implementation](engines/main.go) assigns a Gibbs distribution to every complete edit path. Its output includes the probability of each possible first difference, posterior gap probabilities and path entropy.
 
 ```sh
 go run ./engines < examples/input.json
