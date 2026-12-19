@@ -1,0 +1,63 @@
+{
+  "baseline": {
+    "prompt": "inventory-v3",
+    "steps": [
+      [
+        "list",
+        {},
+        [
+          "a",
+          "b"
+        ]
+      ],
+      [
+        "read",
+        {
+          "key": "b"
+        },
+        8
+      ],
+      [
+        "write",
+        {
+          "count": 8
+        },
+        true
+      ]
+    ]
+  },
+  "candidate": {
+    "prompt": "inventory-v3",
+    "steps": [
+      [
+        "list",
+        {},
+        [
+          "a",
+          "b"
+        ]
+      ],
+      [
+        "log",
+        {
+          "note": "checking"
+        },
+        null
+      ],
+      [
+        "read",
+        {
+          "key": "b"
+        },
+        7
+      ],
+      [
+        "write",
+        {
+          "count": 7
+        },
+        true
+      ]
+    ]
+  }
+}
