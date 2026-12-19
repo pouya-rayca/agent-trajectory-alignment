@@ -21,6 +21,16 @@
       "event": "arguments"
     }
   ],
+  "audit": {
+    "optimal_paths": 1,
+    "possible_first_events": [
+      {
+        "event": "extra",
+        "prefix": 1
+      }
+    ],
+    "saturated": false
+  },
   "edit_cost": 3,
   "first_difference": {
     "baseline": null,

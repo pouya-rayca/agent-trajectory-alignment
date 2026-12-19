@@ -1,29 +1,53 @@
-# Trajectory Diff
+# Finding the first defensible difference between agent traces
 
-Align tool-use traces to locate divergent decisions, missing calls and inconsistent observations.
+A retry can shift every subsequent call by one row. A line-by-line comparison then turns one extra action into dozens of apparent failures. The aligner compares entire sequences and records ambiguity when more than one explanation fits.
 
-## Research question
+Align tool-use traces to locate divergent decisions, missing calls and inconsistent observations. The package runs as a Python command or as a local experiment service. The included study uses synthetic examples.
 
-Where do two tool runs first diverge after accounting for retries? Dynamic programming globally aligns calls by tool name and canonical arguments. Identical calls cost zero, changed arguments cost one, a gap costs two and different tools cost three. Returned values are compared only after alignment to avoid using outcomes to infer intent.
+```mermaid
+flowchart LR
+    A["Versioned traces"]
+    B["Canonical arguments"]
+    C["Minimum edit table"]
+    D["Optimal predecessor graph"]
+    E["First divergence witnesses"]
+    A --> B --> C --> D --> E
+```
 
-## Run an experiment
+## Run the study
 
-Use Python 3.11 or 3.12. The example runs locally without API keys or a network connection after installation.
+Use Python 3.11 or 3.12 from the repository root.
 
 ```sh
 python -m venv .venv
 . .venv/bin/activate
-python -m pip install -e '.[test]'
+python -m pip install -e '.[test,service]'
 trajectory-diff examples/input.json
+python -m trajectorydiff.experiment
 python -m pytest -q
 ```
 
-[Input fixture](examples/input.json) · [Example output](examples/report.json) · [Implementation](trajectorydiff/model.py)
+The first command after installation reads [this input](examples/input.json) and writes a JSON report to standard output. The second runs the [controlled study](trajectorydiff/experiment.py). Compare your output with the [reference report](examples/report.json) and [recorded experiment](examples/experiment.json). Minor floating-point differences can occur across numerical libraries.
 
-## Data and interpretation
+## What to look for
 
-Provide baseline and candidate records with matching nonempty prompt revision IDs. Steps are triples of tool name, JSON arguments and observed result. Indices start at zero. Object order is ignored. Array order and JSON numeric representation matter. Ties prefer diagonals, missing calls and then extra calls.
+Exhaustive enumeration matched the dynamic program on all 225 short trace pairs. There were 80 cases with multiple optimal alignments.
 
-## Scope
+Inspect prompt identity before interpreting a mismatch. A tool observation can differ on a zero-cost alignment because only intent enters the cost. The first changed response is a useful place to inspect the simulator state and input version.
+
+## Read the implementation
+
+| Question | Start here |
+| --- | --- |
+| Which assumptions drive the result? | [Derivation, worked example and failure modes](docs/methods.md) |
+| What does the estimator actually compute? | [Core implementation](trajectorydiff/model.py) and [audit](trajectorydiff/audit.py) |
+| Which checks are independent? | [Verification protocol](docs/verification.md) and [Rust computation](native/check.rs) |
+| How are runs stored and compared? | [Architecture and transaction model](docs/architecture.md) |
+| How do I replay a batch? | [Operator guide](docs/operations.md) |
+| How do I challenge the assumptions? | [Tests](tests) and [experiment design](docs/experiment.md) |
+
+## Scope and provenance
 
 A divergent observation can indicate changed state or nondeterminism. It does not assign responsibility. This offline comparator never executes recorded calls. Memory and runtime grow with the product of trace lengths. The example uses synthetic data. Its results are a check on the implementation and carry no empirical performance claim.
+
+This research prototype includes AI-assisted code and documentation. The model, audit, experiment and Rust calculation are specific to this project. The local run service, Go client and Java comparison utility follow a shared implementation across the portfolio so each repository can run independently.
