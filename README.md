@@ -2,7 +2,17 @@
 
 A retry can shift every subsequent call by one row. A line-by-line comparison then turns one extra action into dozens of apparent failures. The aligner compares entire sequences and records ambiguity when more than one explanation fits.
 
-Align tool-use traces to locate divergent decisions, missing calls and inconsistent observations. The package runs as a Python command or as a local experiment service. The included study uses synthetic examples.
+[Replicate the comparison](RESEARCH.md) · [Run locally](#run-the-study) · [Methods](docs/methods.md) · [Verification](docs/verification.md) · [Service guide](docs/operations.md)
+
+## Which retry was the extra call?
+
+Five identical reads followed by a sixth in the candidate admit **six equally cheap alignments**. Showing just one path can make an arbitrary tie look like a precise account of the failure. [See the sensitivity analysis →](RESEARCH.md)
+
+## Would repairing the first difference fix the outcome?
+
+In a [controlled replay study](interventions/results.json), 2,883 synthetic episodes failed. Correcting the first aligned difference repaired 1,245, while a search across stages found a single repair for 2,329. Replaying a correction can also expose another failure.
+
+[Counterfactual replay of interacting agent errors](interventions/README.md) · [Study implementation](interventions/)
 
 ```mermaid
 flowchart LR
@@ -27,18 +37,6 @@ npm test
 npm start
 ```
 
-## Additional analysis
-
-**[How uncertain is the first divergence?](docs/advanced-engine.md)**
-
-A deterministic alignment can disguise the fact that many explanations have similar edit costs. The [Go implementation](engines/main.go) assigns a Gibbs distribution to every complete edit path. Its output includes the probability of each possible first difference, posterior gap probabilities and path entropy.
-
-```sh
-go run ./engines < examples/input.json
-```
-
-[Go implementation](engines/main.go) · [Test cases](engines/main_test.go) · [Example result](engines/result.json)
-
 ## Run the study
 
 Use Python 3.11 or 3.12 from the repository root.
@@ -59,6 +57,16 @@ The first command after installation reads [this input](examples/input.json) and
 Exhaustive enumeration matched the dynamic program on all 225 short trace pairs. There were 80 cases with multiple optimal alignments.
 
 Inspect prompt identity before interpreting a mismatch. A tool observation can differ on a zero-cost alignment because only intent enters the cost. The first changed response is a useful place to inspect the simulator state and input version.
+
+## [How uncertain is the first divergence?](docs/advanced-engine.md)
+
+A deterministic alignment can disguise the fact that many explanations have similar edit costs. The [Go implementation](engines/main.go) assigns a Gibbs distribution to every complete edit path. Its output includes the probability of each possible first difference, posterior gap probabilities and path entropy.
+
+```sh
+go run ./engines < examples/input.json
+```
+
+[Go implementation](engines/main.go) · [Test cases](engines/main_test.go) · [Example result](engines/result.json)
 
 ## Read the implementation
 
