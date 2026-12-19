@@ -14,6 +14,18 @@ flowchart LR
     A --> B --> C --> D --> E
 ```
 
+## Additional analysis
+
+**[How uncertain is the first divergence?](docs/advanced-engine.md)**
+
+A deterministic alignment can disguise the fact that many explanations have similar edit costs. The [Go implementation](../engines/main.go) assigns a Gibbs distribution to every complete edit path. Its output includes the probability of each possible first difference, posterior gap probabilities and path entropy.
+
+```sh
+go run ./engines < examples/input.json
+```
+
+[Go implementation](engines/main.go) · [Test cases](engines/main_test.go) · [Example result](engines/result.json)
+
 ## Implementation map
 
 | Language | Module | Responsibility |

@@ -1,0 +1,52 @@
+{
+  "log_partition": -2.68921422635387,
+  "path_entropy_nats": 1.3378825077488066,
+  "expected_cost": 4.027096734102677,
+  "expected_events": {
+    "arguments": 0.8928520886885023,
+    "extra": 1.2043553588865303,
+    "match": 0.9069395269383916,
+    "missing": 0.2043553588865303,
+    "observation": 0.8902452888638915,
+    "tool": 0.10560773662268426
+  },
+  "no_divergence_probability": 0,
+  "first_events": [
+    {
+      "matching_prefix": 1,
+      "class": "extra",
+      "probability": 0.8403347992756983
+    },
+    {
+      "matching_prefix": 0,
+      "class": "extra",
+      "probability": 0.07506015984208042
+    },
+    {
+      "matching_prefix": 1,
+      "class": "tool",
+      "probability": 0.04687535229740756
+    },
+    {
+      "matching_prefix": 1,
+      "class": "missing",
+      "probability": 0.019729375365285736
+    },
+    {
+      "matching_prefix": 0,
+      "class": "missing",
+      "probability": 0.01800031321952806
+    }
+  ],
+  "baseline_missing_probability": [
+    0.05033084264717508,
+    0.058049405749406195,
+    0.09597511048994903
+  ],
+  "candidate_extra_probability": [
+    0.09204493301590427,
+    0.9075628720047353,
+    0.09976349611813541,
+    0.10498405774775532
+  ]
+}
